@@ -20,7 +20,7 @@ class JsonFormatter(logging.Formatter):
         for key, value in record.__dict__.items():
             if key not in self._standard_fields and not key.startswith("_"):
                 payload[key] = value
-        if record.exc_info is not None:
+        if record.exc_info:
             exc_type = record.exc_info[0]
             if exc_type is not None:
                 payload["exception_type"] = exc_type.__name__
